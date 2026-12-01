@@ -197,10 +197,12 @@ jenkins:
                       hostKeyVerificationStrategy: OFF
                       idleTerminationMinutes: "60"
                       initScript: >
-                        docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" apt-get upgrade -y &&
+                        sudo sed -i -e "s|http://|https://|g" -e "s|[a-z0-9-]*\.ec2\.archive\.ubuntu\.com|archive.ubuntu.com|g" /etc/apt/sources.list.d/ubuntu.sources &&
+                        docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" "NEEDRESTART_SUSPEND=1" apt-get upgrade -y
+                        -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" &&
                         sudo update-alternatives --set "java" "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java" && java -version
                       labelString: "Jenkins-Agent-Ubuntu2404-X64-M52xlarge-Docker-Builder"
-                      launchTimeoutStr: "600"
+                      launchTimeoutStr: "1000"
                       maxTotalUses: 10
                       metadataEndpointEnabled: true
                       metadataHopsLimit: "2"
@@ -265,10 +267,12 @@ jenkins:
                       hostKeyVerificationStrategy: OFF
                       idleTerminationMinutes: "60"
                       initScript: >
-                        docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" apt-get upgrade -y &&
+                        sudo sed -i -e "s|http://|https://|g" -e "s|[a-z0-9-]*\.ec2\.archive\.ubuntu\.com|archive.ubuntu.com|g" /etc/apt/sources.list.d/ubuntu.sources &&
+                        docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" "NEEDRESTART_SUSPEND=1" apt-get upgrade -y
+                        -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" &&
                         sudo update-alternatives --set "java" "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java" && java -version
                       labelString: "Jenkins-Agent-Ubuntu2404-X64-M8a8xlarge-Single-Host gradle"
-                      launchTimeoutStr: "600"
+                      launchTimeoutStr: "1000"
                       maxTotalUses: 1
                       metadataEndpointEnabled: true
                       metadataHopsLimit: "2"

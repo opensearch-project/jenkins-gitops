@@ -182,7 +182,7 @@ jenkins:
                   useInstanceProfileForCredentials: false
                   sshKeysCredentialsId: "opensearch-ec2-key"
                   templates:
-                    - ami: "ami-04e7b4a436bb4ec57"
+                    - ami: "ami-0cc775830bab3f920"
                       amiType:
                         unixData:
                           sshPort: "22"
@@ -252,7 +252,7 @@ jenkins:
                               - key: JAVA25_HOME
                                 value: "/usr/lib/jvm/temurin-25-jdk-amd64"
                       iamInstanceProfile: "arn:aws:iam::156041419073:instance-profile/opensearch-jenkins-staging-agent-node-role"
-                    - ami: "ami-0cc040b02d578cf5a"
+                    - ami: "ami-05050ba0961365ec3"
                       amiType:
                         unixData:
                           sshPort: "22"
@@ -296,7 +296,7 @@ jenkins:
                         - name: type
                           value: "jenkinsAgentNode-Jenkins-Agent-AL2023-X64-M54xlarge-Docker-Host"
                       iamInstanceProfile: "arn:aws:iam::156041419073:instance-profile/opensearch-jenkins-staging-agent-node-role"
-                    - ami: "ami-0b8167ed2efa3500a"
+                    - ami: "ami-0aedf472517975649"
                       amiType:
                         unixData:
                           sshPort: "22"
@@ -442,7 +442,7 @@ jenkins:
                         - name: type
                           value: "jenkinsAgentNode-Jenkins-Agent-Windows2019-X64-M54xlarge-Docker-Builder"
                       iamInstanceProfile: "arn:aws:iam::156041419073:instance-profile/opensearch-jenkins-staging-agent-node-role"
-                    - ami: "ami-0cc040b02d578cf5a"
+                    - ami: "ami-05050ba0961365ec3"
                       amiType:
                         unixData:
                           sshPort: "22"
@@ -485,7 +485,7 @@ jenkins:
                         - name: type
                           value: "jenkinsAgentNode-Jenkins-Agent-AL2023-X64-C54xlarge-Single-Host"
                       iamInstanceProfile: "arn:aws:iam::156041419073:instance-profile/opensearch-jenkins-staging-agent-node-role"
-                    - ami: "ami-0b8167ed2efa3500a"
+                    - ami: "ami-0aedf472517975649"
                       amiType:
                         unixData:
                           sshPort: "22"
